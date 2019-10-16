@@ -5,4 +5,12 @@
 ### 3. 네이티브 기능 구현(MethodChannel, EventChannel 예제 & 설명 2명)
 ### 4. 플러그인 배포하기(+ homepage, description, author 내용)
 ### 5. 플러그인 업데이트 
+플러그인 업데이트는 플러그인 배포와 같은 방식으로 진행됩니다.  
+1. CMD에서 Flutter Project 위치로 이동하기
+2. ``` flutter pub publish --dry-run ```
+3. ``` flutter pub publish ```   
+
+cf)   :scream: 만약 변경된 사항이 업데이트되지 않는다면, 버전 번호를 바꾸어주세요!  
+(Flutter Plugin Project Root Directory의 pubspec.yaml 파일에 있습니다.)
+
 ### 6. Score 높이기
