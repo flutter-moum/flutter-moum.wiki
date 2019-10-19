@@ -49,6 +49,73 @@ $ export PATH="$PATH:`pwd`/flutter/bin"
 ```
 $ flutter precache
 ```
+
+**2. Flutter doctor 실행**
+> Flutter 디렉토리로 이동한 후 설정을 완료하는 데 필요한 플랫폼 의존성이 있는지 확인하기 위해 아래 명령을 실행합니다.<br/>
+> 이 명령은 당신의 환경을 체크하고 Flutter 설치 상태에 대한 보고서를 보여줍니다.
+
+**Windows**<br/>
+```
+C:\src\flutter>flutter doctor
+```
+**macOS** / **Linux**<br/>
+(자세한 출력을 원한다면, -v 플래그를 추가하세요.)
+```
+$ flutter doctor
+```
+
+_실행 결과 예시_:<br/>
+```
+[-] Android toolchain - develop for Android devices
+    • Android SDK at /Users/obiwan/Library/Android/sdk
+    ✗ Android SDK is missing command line tools; download from https://goo.gl/XxQghQ
+    • Try re-installing or updating your Android SDK,
+      visit https://flutter-kr.io/setup/#android-setup for detailed instructions.
+```
+
+**3. Android 에뮬레이터 / iOS 시뮬레이터 설정**
+**Android 설정**<br/>
+
+- Android 스튜디오 설치
+  1. [Android 스튜디오](https://developer.android.com/studio) 다운로드 및 설치.
+  2. Android 스튜디오를 시작하고 ‘Android 스튜디오 설치 마법사’를 실행합니다.<br/> 설치 마법사는 Flutter로 Android를 개발할 때 필요한 최신 Android SDK, Android SDK 플랫폼 도구, Android SDK 빌드 도구를 설치합니다.
+- Android 기기 설정
+  > Android 기기에서 Flutter 앱을 실행하고 테스트하기 위해서, Android 4.1 (API 16) 이상에서 동작하는 Android 기기가 필요합니다.
+  1. 기기에서 **개발자 옵션**과 **USB 디버깅**을 활성화 해야합니다. 자세한 사항은 [Android 문서](https://developer.android.com/studio/debug/dev-options)에서 확인하실 수 있습니다.
+  2. 윈도우인 경우: [구글 USB 드라이버](https://developer.android.com/studio/run/win-usb)를 설치하세요.
+  3. SB케이블을 이용하여 기기를 컴퓨터에 연결하세요. 장치에 관한 메시지가 나타나면, 컴퓨터가 장치에 접근할 수 있도록 권한을 부여하세요.
+  4. Flutter에 안드로이기 기기가 연결됐는지 확인하기 위해 터미널에서 `flutter` `devices` 명령을 실행하세요. 기본적으로, Flutter는 `adb` 도구에 연결된 버전의 Android SDK를 사용합니다. 다른 곳에 설치된 Android SDK를 사용하고 싶다면, `ANDROID_HOME` 환경 변수를 해당 디렉토리로 변경해야 합니다.
+- Android 에뮬레이터 설정
+  > Android 에뮬레이터에서 Flutter 앱을 실행하고 테스트하기 위해, 아래 단계를 수행하세요:
+  1. 기기에서 [VM 가속화](https://developer.android.com/studio/run/emulator-acceleration)를 활성화하세요.
+  2. **Android Studio > Tools > Android > AVD Manager**를 실행하고 **Create Virtual Device**를 선택하세요. (**Android** 하위 메뉴는 Android 프로젝트 내부에 있을 때만 나타납니다.)
+  3. 기기 해상도를 선택하고 **Next**를 누르세요.
+  4. 가상화하려는 Android 버전에 맞게 1개 이상의 시스템 이미지를 선택하고 **Next**를 누르세요. x86 또는 x86_64 를 권장합니다.
+  5. 에뮬레이터 성능에서, [하드웨어 가속화](https://developer.android.com/studio/run/emulator-acceleration)를 위해 **Hardware - GLES 2.0**를 선택하세요.
+  6. AVD 구성이 올바른지 확인하고 **Finish**를 선택하세요.<br/>
+     위 단계에 대한 자세한 내용은 [AVD 관리](https://developer.android.com/studio/run/managing-avds)를 참고하세요.
+  7. Android 가상 기기 관리자에 있는 툴바에서 **Run**을 클릭하세요. 에뮬레이터가 시작되고 선택한 OS 버전과 기기의 기본 캔버스가 표시됩니다.
+
+**iOS 설정**<br/>
+
+- Xcode 설치
+  iOS용 Flutter 앱을 개발하기 위해서는 Xcode가 설치된 맥이 필요합니다.
+  1. 최신 안정 버전의 Xcode를 설치하세요([웹에서 다운로드](https://developer.apple.com/xcode/) 혹은 [맥 앱스토어](https://itunes.apple.com/us/app/xcode/id497799835)를 통하여).
+  2. 아래 명령을 실행하여 새롭게 설치된 버전을 사용하도록 Xcode 커멘드라인 도구를 설정하세요<br/>
+ ```
+ sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+ ```
+  3. Xcode를 한 번 열어 확인을 선택하거나 커멘드라인에서 `sudo xcodebuild -license`를 입력하여 Xcode 라이센스 계약이 서명되었는지 확인하세요.
+- iOS 시뮬레이터 설정
+  > iOS 시뮬레이터에서 Flutter 앱을 실행하고 테스트하기 위해서, 아래 단계를 수행하세요:
+  1. 맥에서 Spotlight를 통해 혹은 아래 명령을 입력하여 시뮬레이터를 찾으세요.
+  2. 시뮬레이터의 **Hardware > Device**메뉴의 설정에서 시뮬레이터가 64비트 기기(iPhone 5s 이상)를 활용하고 있는지 확인하세요.
+  3. 기기 화면 크기에 따라서, 시뮬레이터에서 높은 해상도의 iOS 기기가 화면을 초과할 수 있습니다. 시뮬레이터의 **Window > Scale** 메뉴에서 기기의 스케일을 설정하세요.
+
+**4. 에디터 설정**<br/>
+- Android Studio, IntelliJ, VS Code 에디터 플러그인을 설정합니다.<br/>
+https://flutter.dev/docs/get-started/editor?tab=vscode
+
 ### 2. 플러그인 템플릿 만들기
 플랫폼 별 API를 호출하는 패키지를 개발하려면, 플랫폼 API를 호출할 플러그인 패키지를 개발해야 합니다.<br>
 플러그인 패키지는 다트 플랫폼 채널 ```MethodChannel```을 사용하여 플랫폼에 연결되고, 연결된 플랫폼에서 각각 Android(Java 또는 Kotlin),  iOS(Object-c 또는 Swift)코드로 구현합니다.
