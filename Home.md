@@ -22,7 +22,7 @@ https://flutter.dev/docs/get-started/install
 
 플러그인 패키지를 작성하려면 다음 것을 권장 합니다.
 
-> flutter create --org <패키지명> --template=<템플릿옵션> <프로젝트 명>*
+> flutter create --template=<템플릿옵션> --org <패키지명> <프로젝트 명>*
 
 
 <img width="831" alt="스크린샷 2019-10-19 오후 1 53 20" src="https://user-images.githubusercontent.com/18343294/67137960-e1830180-f277-11e9-8e62-4eeba9829335.png">
