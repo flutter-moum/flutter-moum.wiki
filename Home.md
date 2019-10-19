@@ -24,7 +24,8 @@ https://flutter.dev/docs/get-started/install
 
 > flutter create --org <패키지명> --template=<템플릿옵션> <프로젝트 명>*
 
-<img width="820" alt="스크린샷 2019-10-19 오후 1 49 44" src="https://user-images.githubusercontent.com/18343294/67137926-69b4d700-f277-11e9-84a1-81f576460e70.png">
+
+<img width="831" alt="스크린샷 2019-10-19 오후 1 53 20" src="https://user-images.githubusercontent.com/18343294/67137960-e1830180-f277-11e9-8e62-4eeba9829335.png">
 
 - ```--template 또는 -t```: 프로젝트의 타입을 설정합니다.
   - app(default) : 플러터 어플리케이션
