@@ -2,11 +2,53 @@
 ### 0. 플러터 플러그인이란?
 ### 1. 플러터 개발 환경 셋팅
 > 플러터를 설치하고 개발 환경을 구축합니다.
-1. Flutter SDK 다운로드
-2. 환경 변수 설정
-3. Flutter doctor 실행
-4. Android 에뮬레이터 / iOS 시뮬레이터 설정
-5. 에디터 설정<br/>Android Studio, IntelliJ, VS Code 에디터 플러그인을 설정합니다.<br/>
+1. Flutter SDK 설치 및 환경변수 설정
+2. Flutter doctor 실행
+3. Android 에뮬레이터 / iOS 시뮬레이터 설정
+4. 에디터 설정<br/>Android Studio, IntelliJ, VS Code 에디터 플러그인을 설정합니다.<br/>
+
+**1. Flutter SDK 설치 및 환경변수 설정**
+> 운영체제에 적합한 플러터를 설치합니다. (Windows, macOS, Linux)<br/>
+> Flutter 명령을 실행하기 위한 Path 환경 변수를 추가합니다.
+
+**Windows**<br/>
+1. 설치 번들을 다운로드하여 Flutter SDK의 최신 stable 릴리즈를 다운로드합니다.
+2. zip 파일의 압축을 풀고 `flutter`를 원하는 설치 위치에 놓습니다. (예시. `C:\src\flutter`)
+3. 시작 검색 표시줄에서 env를 입력하고 계정에 대한 환경 변수 편집을 클릭후 사용자 변수 아래 Path 항목을 체크합니다.
+   - 항목이 있는 경우 기존 값에서 구분 기호 `;` 로 `flutter\bin`을 사용할 전체 경로를 추가합니다.
+   - 항목이 없는 경우 사용자 변수 `Path` 에 전체 경로를 값으로 사용합니다.
+
+**macOS**<br/>
+1. 설치 번들을 다운로드하여 Flutter SDK의 최신 stable 릴리즈를 다운로드합니다.
+2. 다음 예시처럼 원하는 위치에 압축을 풉니다.
+```
+       $ cd ~/development
+       $ unzip ~/Downloads/flutter_macos_v1.9.1+hotfix.5-stable.zip
+```
+3. `flutter` 도구를 `path`에 추가합니다.
+```
+       $ export PATH="$PATH:`pwd`/flutter/bin"
+```
+4. 선택적으로, 개발 바이너리를 사전에 다운로드합니다.
+```
+       $ flutter precache
+```
+
+**Linux**<br/>
+1. 설치 번들은 다운로드하여 Flutter SDK의 최신 stable 릴리즈를 다운로드합니다.
+2. 다음 예시처럼 원하는 위치에 압축을 풉니다.
+```
+       $ cd ~/development
+       $ tar xf ~/Downloads/flutter_linux_v1.9.1+hotfix.5-stable.tar.xz
+```
+3. `flutter` 도구를 `path`에 추가합니다.
+```
+       $ export PATH="$PATH:`pwd`/flutter/bin"
+```
+4. 선택적으로, 개발 바이너리를 사전에 다운로드합니다.
+```
+       $ flutter precache
+```
 ### 2. 플러그인 템플릿 만들기
 플랫폼 별 API를 호출하는 패키지를 개발하려면, 플랫폼 API를 호출할 플러그인 패키지를 개발해야 합니다.<br>
 플러그인 패키지는 다트 플랫폼 채널 ```MethodChannel```을 사용하여 플랫폼에 연결되고, 연결된 플랫폼에서 각각 Android(Java 또는 Kotlin),  iOS(Object-c 또는 Swift)코드로 구현합니다.
