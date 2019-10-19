@@ -6,7 +6,7 @@
 운영체제에 적합한 플러터를 설치합니다. (Windows, macOS, Linux)
    - **Flutter doctor** 실행
    - **환경 변수** 설정
-   - **Android 에뮬레이터 / iOS 시뮬레이터** 설정
+   - **Android 에뮬레이터** / **iOS 시뮬레이터** 설정
 2. 에디터 설정<br/>Android Studio, IntelliJ, VS Code 에디터 플러그인을 설정합니다.<br/>
 3. 테스트 드라이브
 ### 2. 플러그인 템플릿 만들기
