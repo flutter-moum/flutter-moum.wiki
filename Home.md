@@ -50,7 +50,18 @@ https://flutter.dev/docs/get-started/install
 
 - ios/Classes/ : 플러그인 API의 iOS구현 
 ### 3. 네이티브 기능 구현(MethodChannel, EventChannel 예제 & 설명 2명)
+
 ### 4. 플러그인 배포하기(+ homepage, description, author 내용)
+1. pubspec.yaml 파일로 이동
+2. pubspec.yaml 파일에 homepage, description, author, version 작성
+    - homepage : 플러그인 코드 저장소
+    - description : 플러그인 간략 설명
+    - author : 플러그인 개발자(작성자) 이름 및 이메일 ex) Gildong Hong<Gildong@gmail.com>
+    - version : 플러그인 버전
+3. CMD 혹은 Terminal 에서 Flutter Project 위치로 이동
+4. ``` flutter pub publish --dry-run ```
+5. ``` flutter pub publish ```
+
 ### 5. 플러그인 업데이트 
 플러그인 업데이트는 플러그인 배포와 같은 방식으로 진행됩니다.  
 1. CMD에서 Flutter Project 위치로 이동하기
