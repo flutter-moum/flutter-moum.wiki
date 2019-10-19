@@ -6,27 +6,6 @@
 운영체제에 적합한 플러터를 설치합니다. (Windows, macOS, Linux)<br/>
 https://flutter.dev/docs/get-started/install
 2. 에디터 설정<br/>Android Studio, IntelliJ, VS Code 에디터 플러그인을 설정합니다.<br/>
-안드로이드 스튜디오 설치(Android Studio / IntelliJ)<br/>
-   -  Android Studio - 버전 3.0 이상
-   - IntelliJ IDEA Community, 버전 2017.1 이상
-   - IntelliJ IDEA Ultimate, 버전 2017.1 이상
-   플러터 및 Dart 플러그인 설치</br>
-   1. 안드로이드 스튜디오를 실행합니다.
-   2. plugin preference를 엽니다.(macOS의 경우 Preferences > Plugins, Windows & Linux의 경우 File > Settings > Plugins)
-   3. Marketplace를 선택하여 Flutter plugin을 클릭하고 설치합니다.
-   4. Dart plugin을 설치 프롬프트 창이 나타나면 Yes를 클릭합니다.
-   5. 프롬프트 창이 나타나면 Restart를 클릭합니다.
-   VS Code 설치
-   - VS Code - 최신 버전
-   플러터 및 Dart 플러그인 설치</br>
-   1. VS Code를 실행합니다.
-   2. View > Command Palette… 에 접근합니다.
-   3. install을 입력하고 Extensions: Install Extensions를 선택합니다.
-   4. 확장 검색 필드에 flutter를 입력하고 목록에서 Flutter를 선택한 후 설치합니다. 이는 또한 필요한 Dart 플러그인을 설치합니다.
-   Flutter Doctor를 설정하여 검증하기</br>
-   1. View > Command Palette… 에 접근합니다.
-   2. doctor를 입력하고 Flutter: Run Flutter Doctor를 선택합니다.
-   3. 문제가 있는지 OUTPUT 창의 출력을 리뷰합니다.
 3. 테스트 드라이브
 ### 2. 플러그인 템플릿 만들기
 플랫폼 별 API를 호출하는 패키지를 개발하려면, 플랫폼 API를 호출할 플러그인 패키지를 개발해야 합니다.<br>
