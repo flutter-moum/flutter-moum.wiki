@@ -2,13 +2,11 @@
 ### 0. 플러터 플러그인이란?
 ### 1. 플러터 개발 환경 셋팅
 > 플러터를 설치하고 개발 환경을 구축합니다.
-1. 플러터 설치<br/>
-운영체제에 적합한 플러터를 설치합니다. (Windows, macOS, Linux)
-   - **Flutter doctor** 실행
-   - **환경 변수** 설정
-   - **Android 에뮬레이터** / **iOS 시뮬레이터** 설정
-2. 에디터 설정<br/>Android Studio, IntelliJ, VS Code 에디터 플러그인을 설정합니다.<br/>
-3. 테스트 드라이브
+1. Flutter SDK 다운로드
+2. 환경 변수 설정
+3. Flutter doctor 실행
+4. Android 에뮬레이터 / iOS 시뮬레이터 설정
+5. 에디터 설정<br/>Android Studio, IntelliJ, VS Code 에디터 플러그인을 설정합니다.<br/>
 ### 2. 플러그인 템플릿 만들기
 플랫폼 별 API를 호출하는 패키지를 개발하려면, 플랫폼 API를 호출할 플러그인 패키지를 개발해야 합니다.<br>
 플러그인 패키지는 다트 플랫폼 채널 ```MethodChannel```을 사용하여 플랫폼에 연결되고, 연결된 플랫폼에서 각각 Android(Java 또는 Kotlin),  iOS(Object-c 또는 Swift)코드로 구현합니다.
