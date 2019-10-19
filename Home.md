@@ -31,7 +31,7 @@ https://flutter.dev/docs/get-started/install
   - app(default) : 플러터 어플리케이션
   - pakage : 다트코드가 포함된 플러터 패키지 생성
   - plugin : 플랫폼 api를 호출할 dart api를 포함한 프로젝트 생성 (추천)
-  - ```--org```: 프로젝트 패키지명을 역도메인 이름으로 구성하고 싶으면 작성합니다. android 패키지와 ios 번들도 공통으로 작성됩니다.
+- ```--org```: 프로젝트 패키지명을 역도메인 이름으로 구성하고 싶으면 작성합니다. android 패키지와 ios 번들도 공통으로 작성됩니다.
 - ```-i 또는 --ios-language``` : ios 플랫폼 언어 선택 (objc 또는 swift(default))
 
 - ```-a 또는 --android-language``` : android 플랫폼 언어 선택 (java 또는 kotlin(default))
