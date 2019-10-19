@@ -2,13 +2,11 @@
 ### 0. 플러터 플러그인이란?
 > 플러터 플러그인은 네이티브 코드(Android : Kotlin or Java / iOS : swift or object-C)를 사용할 수 있도록 포장 해놓은 것입니다.
 
-[](https://www.notion.so/66f9ad49b3864759ab372c4669e2e0b3#5e640fc3e40a49f381dffd0f8fc8b33d)
-
 플루터 앱의 디렉토리 구조를 보면, Dart 코드가 있는 lib 디렉토리 뿐만 아니라 android, ios 디렉토리가 있는 것을 확인하실 수  있습니다. 이들은 각 플랫폼의 호스트를 포함하고 있으며, 이 네이티브가 컴파일된 Dart 프로젝트를 실행시킬 것입니다. 
 
 아래의 그림에서 작동 방식을 확인할 수 있습니다.
 
-[](https://www.notion.so/66f9ad49b3864759ab372c4669e2e0b3#95f0872bfb454240b08b9d7f360e73b3)
+![Untitled](https://user-images.githubusercontent.com/9532432/67140557-afcd6300-f296-11e9-9ace-5e3b2a94bb43.png)
 
 Platform Channel (MethodChannel, EventChannel)을 Dart와 호스트 양쪽에 생성함으로써 네이티브 코드와 상호작용 할 수 있습니다. 
 
