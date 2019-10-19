@@ -7,14 +7,47 @@
 https://flutter.dev/docs/get-started/install
 2. 에디터 설정
 3. 테스트 드라이브
-### 2. 플러그인 템플릿 만들기 - 만들어진 프로젝트의 트리 설명도 필요
->  작성예정
-1. 플러그인 생성 (터미널에서 생성)
-2. 플러그인 생성 (안드로이드 스튜디오에서 생성)
-3. 플러그인 트리 구조 설명
-    - /lib/xxx.dart , /example/main.dart
-    - 안드로이드 (java or kotlin)
-    - IOS (object-c or swift)
+### 2. 플러그인 템플릿 만들기
+플랫폼 별 API를 호출하는 패키지를 개발하려면, 플랫폼 API를 호출할 플러그인 패키지를 개발해야 합니다.<br>
+플러그인 패키지는 다트 플랫폼 채널 ```MethodChannel```을 사용하여 플랫폼에 연결되고, 연결된 플랫폼에서 각각 Android(Java 또는 Kotlin),  iOS(Object-c 또는 Swift)코드로 구현합니다.
+플랫폼 별 API를 호출하는 패키지를 개발하려면, 플랫폼 API를 호출할 플러그인 패키지를 개발해야 합니다.
+
+플러그인 패키지는 다트 패키지의 특별한 버전으로,
+
+플랫폼 채널을 사용하여 플랫폼에 각각 연결되고, 연결된 플랫폼에서 각각 android(Java 또는 Kotlin), 또는 ios(Object-c 또는 Swift)코드로 로 각각 구현합니다. 
+
+
+
+#### 1. 플러그인 생성
+
+플러그인 패키지를 작성하려면 다음 것을 권장 합니다.
+
+> flutter create --org <패키지명> --template=<템플릿옵션> <프로젝트 명>*
+
+<img width="820" alt="스크린샷 2019-10-19 오후 1 49 44" src="https://user-images.githubusercontent.com/18343294/67137926-69b4d700-f277-11e9-84a1-81f576460e70.png">
+
+- ```--template 또는 -t```: 프로젝트의 타입을 설정합니다.
+  - app(default) : 플러터 어플리케이션
+  - pakage : 다트코드가 포함된 플러터 패키지 생성
+  - plugin : 플랫폼 api를 호출할 dart api를 포함한 프로젝트 생성 (추천)
+  - ```--org```: 프로젝트 패키지명을 역도메인 이름으로 구성하고 싶으면 작성합니다. android 패키지와 ios 번들도 공통으로 작성됩니다.
+- ```-i 또는 --ios-language``` : ios 플랫폼 언어 선택 (objc 또는 swift(default))
+
+- ```-a 또는 --android-language``` : android 플랫폼 언어 선택 (java 또는 kotlin(default))
+
+추가적인 정보는 ```flutter create --help``` 명령어로 확인할 수 있습니다.
+
+
+
+#### 2. 패키지 구조
+
+- /lib/xxx.dart : 플랫폼을 호출하는 플러그인 Dart API.
+
+- /example/main.dart : 플러그인 사용법을 보여주는 flutter 예제 앱 코드
+
+- android/src/main/java/com/example/hello/ : 플러그인 API의 Android 구현 
+
+- ios/Classes/ : 플러그인 API의 iOS구현 
 ### 3. 네이티브 기능 구현(MethodChannel, EventChannel 예제 & 설명 2명)
 ### 4. 플러그인 배포하기(+ homepage, description, author 내용)
 ### 5. 플러그인 업데이트 
