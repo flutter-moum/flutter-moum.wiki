@@ -5,7 +5,7 @@
 1. 설치<br/>
 운영체제에 적합한 플러터를 설치합니다. (Windows, macOS, Linux)<br/>
 https://flutter.dev/docs/get-started/install
-2. 에디터 설정<br/>Android Studio, IntelliJ, VS Code 에디터 플러그인을 설정합니다.
+2. 에디터 설정<br/>Android Studio, IntelliJ, VS Code 에디터 플러그인을 설정합니다.<br/>
 안드로이드 스튜디오 설치(Android Studio / IntelliJ)<br/>
    -  Android Studio - 버전 3.0 이상
    - IntelliJ IDEA Community, 버전 2017.1 이상
