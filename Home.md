@@ -59,14 +59,14 @@
     - author : 플러그인 개발자(작성자) 이름 및 이메일 ex) Gildong Hong<<Gildong@gmail.com>>
     - version : 플러그인 버전
 3. CMD 혹은 Terminal 에서 Flutter Project 위치로 이동
-4. ``` flutter pub publish --dry-run ```
-5. ``` flutter pub publish ```
+4. ``` flutter pub pub publish --dry-run ```
+5. ``` flutter pub pub publish ```
 
 ### 5. 플러그인 업데이트 
 플러그인 업데이트는 플러그인 배포와 같은 방식으로 진행됩니다.  
 1. CMD에서 Flutter Project 위치로 이동하기
-2. ``` flutter pub publish --dry-run ```
-3. ``` flutter pub publish ```   
+2. ``` flutter pub pub publish --dry-run ```
+3. ``` flutter pub pub publish ```   
 cf)   :scream: 만약 변경된 사항이 업데이트되지 않는다면, 버전 번호를 바꾸어주세요!  
 (Flutter Plugin Project Root Directory의 pubspec.yaml 파일에 있습니다.)
 
