@@ -181,6 +181,228 @@ Flutter에서 Android, iOS별 네이티브 코드를 호출하기 위한 통로�
 MethodChannel은 단발성 호출을 할 때 사용되며(e.g. 화면 켜기, 화면 끄기 등),
 EventChannel은 네이티브 코드로부터 지속적인 이벤트를 받아야 할 때 사용됩니다(e.g. 화면 상태가 바뀔 때 마다 이벤트 받기 등).
 
+#### MethodChannel 로 플러그인 개발하기
+
+[MethodChannel](https://api.flutter.dev/flutter/services/MethodChannel-class.html)을 호출하는 방식은 크게 두가지로 나뉩니다.
+
+1. Flutter 에서 invokeMethod 를 이용하여 iOS, Android 의 네이티브 함수를 실행시키는 법
+2. 각 네이티브(iOS, Android)에서 invokeMethod 를 호출하여 Flutter 의 함수를 실행시키는 법
+
+바로 밑 예제에서 쓰일 대부분의 코드는 [flutter_screenshot_callback](https://github.com/flutter-moum/flutter_screenshot_callback)에서 확인해볼 수 있습니다.
+
+##### 1. Flutter -> iOS, Android
+
+###### Flutter 코드
+
+먼저 Flutter 와 네이티브를 연결할 고유한 METHOD_CHANNEL 을 설정합니다.
+이는 dart 코드와 android, iOS 코드 모두에서 동일해야 합니다.
+
+```dart
+const String METHOD_CHANNEL_NAME = 'your.package.name';
+static const MethodChannel _channel = const MethodChannel(METHOD_CHANNEL_NAME);
+```
+
+이를 이용하여 네이티브와 연결하는 Flutter 코드는 다음과 같습니다.
+비동기로 연결하기 때문에 async/await 으로 통신해야합니다.
+
+```dart
+Future<String> getVersion() await{
+  final String version = await _channel.invokeMethod("getPackageVersion");
+  return version;
+}
+```
+
+전체 Flutter 소스 코드는 다음과 같습니다.
+
+```dart
+const String METHOD_CHANNEL_NAME = 'your.package.name';
+static const MethodChannel _channel = const MethodChannel(METHOD_CHANNEL_NAME);
+
+Future<String> getVersion() await{
+  final String version = await _channel.invokeMethod("getPackageVersion");
+  return version;
+}
+```
+
+이를 통하여 연결될 네이티브 코드를 알아보겠습니다.
+
+###### Android 코드
+
+예제는 Java 언어로 작성되었으며, 코틀린도 문법만 다를 뿐, 전체적인 흐름은 같습니다.
+먼저 Flutter 와 같은 채널명 `METHOD_CHANNEL_NAME`을 연결해주는 코드를 작성합니다.
+Flutter plugin 으로 프로젝트를 생성하면 해당 코드가 생성되어 있을 것입니다.
+
+```java
+import io.flutter.plugin.common.MethodChannel;
+import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
+
+public class MethodChannelPlugin implements MethodCallHandler {
+  private static MethodChannel channel;
+  private String METHOD_CHANNEL_NAME = "your.package.name";
+
+  //메소드 채널 초기화
+  public static void registerWith(Registrar registrar) {
+    channel = new MethodChannel(registrar.messenger(), METHOD_CHANNEL_NAME);
+    channel.setMethodCallHandler(new MethodChannelPlugin());
+  }
+}
+```
+
+그리고 난 후에, Flutter 에서 Android 로 호출했을 때, 실행 되는 콜백 함수(onMethodCall)를 오버라이딩 하여 작성해줍니다.
+함수 이름은 보통 switch 문으로 분기하여줍니다.
+
+```java
+@Override
+public void onMethodCall(MethodCall call, Result result) {
+  if (call.method.equals("getPackageVersion")) {
+    result.success("1.0.0");
+  } else {
+    result.notImplemented();
+  }
+}
+```
+
+getPackageVersion 함수를 받아 Flutter 에 `"1.0.0"` String 값을 반환하여줍니다.
+
+###### iOS 코드
+
+본 예제는 swift 로 작성되었습니다.
+
+Android 와 마찬가지로 iOS 와 Flutter 를 연결해주는 코드를 작성해줍니다.
+해당 코드도 plugin 프로젝트를 만들면 자동 생성됩니다.
+
+```swift
+import Flutter
+import UIKit
+
+public class SwiftMethodChannelPlugin: NSObject, FlutterPlugin {
+  static var channel: FlutterMethodChannel?
+  static let METHOD_CHANNEL_NAME = "your.package.name"
+
+  public static func register(with registrar: FlutterPluginRegistrar) {
+    channel  = FlutterMethodChannel(name: METHOD_CHANNEL_NAME, binaryMessenger: registrar.messenger())
+
+    let instance = SwiftMethodChannelPlugin()
+    if let channel = channel {
+      registrar.addMethodCallDelegate(instance, channel: channel)
+    }
+  }
+}
+```
+
+Flutter 에서 호출하는 콜백함수인 iOS handle 함수를 작성해줍니다.
+함수 이름은 handle 이어야 하며, 다를 시에 실행되지 않습니다.
+
+```swift
+public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+  if(call.method == "getPackageVersion"){
+    result("1.0.0")
+  }else{
+    result("")
+  }
+}
+```
+
+##### 2. iOS, Android -> Flutter
+
+네이티브에서 Flutter 함수를 호출해주는 방법도 굉장히 비슷합니다.
+Flutter 와 각 네이티브 프레임워크와 Method Channel 을 연결해주는 구현부는 위의 Flutter -> iOS, Android 와 동일하므로 생략하도록 하겠습니다.
+
+###### Flutter 코드
+
+각 네이티브에서 Flutter 함수를 호출하여 받아오는 방법은 다음과 같습니다.
+
+```dart
+class MethodChannelCallback {
+  static const MethodChannel _channel =
+      const MethodChannel("your.package.name");
+
+  //생성자에서 callback 함수 handler를 초기화해줍니다.
+  MethodChannelCallback(){
+    _channel.setMethodCallHandler(_handleMethod);
+  }
+
+  Future<dynamic> _handleMethod(MethodCall call) async {
+    switch (call.method) {
+      case 'handleCallback':
+        print("handleCallback 함수 실행");
+        break;
+      default:
+        throw ('method not defined');
+    }
+  }
+}
+```
+
+이제 각 네이티브에서 handleCallback 함수를 실행시키는 코드를 알아보겠습니다.
+
+###### Android 코드
+
+기본적으로 `channel.invokeMethod("exampleCallback");` 와 같이 invokeMethod 를 실행시켜 flutter 의 함수를 실행시킵니다.
+하지만 Android 의 java 의 경우, Android 내부 패키지에서 실행되는 콜백 함수에서 invoke 를 바로 실행시켜주면 에러가 나면서 Flutter 에 제대로 전달되지 않습니다.
+결론적으로, invokeMethod 를 반드시 MainThread 를 통하여 실행시켜야합니다. (Handler 객체를 이용하여 해결합니다.)
+
+```java
+public class MethodChannelPlugin implements MethodCallHandler {
+  private static MethodChannel channel;
+  private String METHOD_CHANNEL_NAME = "your.package.name";
+  private Handler handler;
+
+  //메소드 채널 초기화
+  public static void registerWith(Registrar registrar) {
+    channel = new MethodChannel(registrar.messenger(), METHOD_CHANNEL_NAME);
+    channel.setMethodCallHandler(new MethodChannelPlugin());
+
+    //메인 Thread에서 코드를 실행시킬 수 있는 핸들러를 초기화해줍니다.
+    handler = new Handler(Looper.getMainLooper());
+  }
+
+  //안드로이드에서 특정 이벤트가 발현되었을 때 실행되는 함수입니다.
+  public void somethingEventFired(){
+    //메인 Thread를 통해 run 함수 내부의 코드를 실행시켜줍니다.
+    handler.post(new Runnable() {
+      @Override
+      public void run() {
+        //flutter의 handleCallback 함수를 실행시켜줍니다.
+        channel.invokeMethod("handleCallback", null);
+      }
+    });
+  }
+}
+```
+
+###### iOS 코드
+
+iOS 도 마찬가지로 flutter 와 METHOD_CHANNEL 을 연결해줍니다.
+
+```swift
+import Flutter
+import UIKit
+
+public class SwiftMethodChannelPlugin: NSObject, FlutterPlugin {
+  static var channel: FlutterMethodChannel?
+  static let METHOD_CHANNEL_NAME = "your.package.name"
+
+  public static func register(with registrar: FlutterPluginRegistrar) {
+    channel  = FlutterMethodChannel(name: METHOD_CHANNEL_NAME, binaryMessenger: registrar.messenger())
+
+    let instance = SwiftMethodChannelPlugin()
+    if let channel = channel {
+      registrar.addMethodCallDelegate(instance, channel: channel)
+    }
+  }
+
+  //iOS 내부에서 어떤 이벤트가 발현되었을때 실행되는 함수입니다.
+  public func somethingEventFired(){
+    //옵셔널 변수를 벗겨줍니다.
+    if let channel = SwiftMethodChannelPlugin.channel {
+      //flutter의 handleCallback 함수를 실행시켜줍니다.
+      channel.invokeMethod("handleCallback", arguments: nil)
+    }
+  }
+}
+```
+
 #### EventChannel로 플러그인 개발하기
 
 [EventChannel](https://api.flutter.dev/flutter/services/EventChannel-class.html)은 dart 코드에서 네이티브 프레임워크(Android/iOS)의 특정 이벤트를 감지해야 하는 플러그인을 작성할 때 사용됩니다.
