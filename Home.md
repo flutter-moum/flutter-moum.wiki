@@ -56,7 +56,7 @@ https://flutter.dev/docs/get-started/install
 2. pubspec.yaml 파일에 homepage, description, author, version 작성
     - homepage : 플러그인 코드 저장소
     - description : 플러그인 간략 설명
-    - author : 플러그인 개발자(작성자) 이름 및 이메일 ex) Gildong Hong<Gildong@gmail.com>
+    - author : 플러그인 개발자(작성자) 이름 및 이메일 ex) Gildong Hong<<Gildong@gmail.com>>
     - version : 플러그인 버전
 3. CMD 혹은 Terminal 에서 Flutter Project 위치로 이동
 4. ``` flutter pub publish --dry-run ```
