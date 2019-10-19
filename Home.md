@@ -2,7 +2,7 @@
 ### 0. 플러터 플러그인이란?
 ### 1. 플러터 개발 환경 셋팅
 > 플러터를 설치하고 개발 환경을 구축합니다.
-1. 설치
+1. 설치<br/>
 운영체제에 맞는 플러터를 설치합니다. (Windows, macOS, Linux)<br/>
 https://flutter.dev/docs/get-started/install
 2. 에디터 설정
