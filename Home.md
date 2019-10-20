@@ -593,6 +593,94 @@ class OrientationStreamHandler(private val activity: Activity): EventChannel.Str
     
 }
 ```
+##### iOS
+
+아래 예제는 Swift로 작성되었으며, 마찬가지로 플러그인의 iOS 파일을 `OrientationPlugin.swift`라고 가정합니다.  `lib/orientation.dart`에 추가해주었던 이벤트 채널 이름을  `OrientationPlugin.swift`에도 정의해줍니다.
+
+```swift
+public class OrientationPlugin: NSObject, FlutterPlugin {
+
+    public static func register(with registrar: FlutterPluginRegistrar) {
+        
+      	// dart코드와 동일한 채널명
+      	let ChannelName = "your.package.name.orientation"
+ 
+      	// EventChannel 생성
+        let orientationInstance = OrientationStreamHandler()
+        let orientationChannel = FlutterEventChannel(name: ChannelName, binaryMessenger: registrar.messenger())
+        orientationChannel.setStreamHandler(orientationInstance)
+    }
+  ...
+}
+```
+
+Android와 마찬가지로 EventChannel에 StreamHandler를 달아주어야 합니다. `OrientationStreamHandler.swift` 라는 새로운 파일을 생성해서 StreamHandler를 구현해봅시다.
+
+먼저, OrientationStreamHandler 클래스를 만들고, FlutterStreamHandler를 상속해줍니다. 여기에 필수 구현 함수인 onListen, onCancel을 추가해줍니다.
+
+* onListen함수는 EventChannel에 처음 접근했을 때 호출됩니다.
+
+```swift
+private var eventSink: FlutterEventSink?
+
+public func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
+    self.eventSink = events
+    ...
+    eventsink?(0)
+    ...
+    return nil
+}
+```
+
+* onCancel함수는 EventChannel을 더이상 사용하지 않을 때 호출됩니다.
+
+```swift
+public func onCancel(withArguments arguments: Any?) -> FlutterError? {
+     // 더 이상 사용하지 않을 eventSink를 nil로 만들어줍니다.
+    self.eventSink = nil
+    ...
+    return nil
+}
+```
+
+`OrientationStreamHandler.swift`의 전체 코드는 아래와 같습니다.
+
+```swift
+import Foundation
+
+public class OrientationStreamHandler: NSObject, FlutterStreamHandler {
+    
+    private var eventSink: FlutterEventSink?
+  
+    // dart 코드에서 이 StreamHandler가 달린 EventChannel에 처음 접근했을 때 호출됩니다.
+    public func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
+        self.eventSink = events
+      	registerOrientationObserver()
+        return nil
+    }
+    
+    // dart 코드에서 EventChannel을 더이상 사용하지 않을 때 호출됩니다.
+    public func onCancel(withArguments arguments: Any?) -> FlutterError? {
+        //더 이상 사용하지 않을 eventSink를 nil로 만들어줍니다.
+        self.eventSink = nil
+      	removeOrientationObserver()
+        return nil
+    }
+    
+    // Observer를 등록하는 함수
+    private func registerOrientationObserver() {
+      ...
+      // eventSink?(0)코드를 작성해 dart 코드의 EventChannel로 결과를 전송합니다.
+      eventSink?(0)
+      ...
+    }
+  
+    // Observer를 해제시켜주는 함수
+    private func registerOrientationObserver() {
+        ...
+    }
+}
+```
 
 ### 4. 플러그인 배포하기(+ homepage, description, author 내용)
 1. pubspec.yaml 파일로 이동
