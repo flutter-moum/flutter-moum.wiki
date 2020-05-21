@@ -11,3 +11,4 @@
   * [6. Plugin 업데이트](https://github.com/flutter-moum/flutter-moum/wiki/6.-Plugin-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8)
   * [7. Score 높이기](https://github.com/flutter-moum/flutter-moum/wiki/7.-Score-%EB%86%92%EC%9D%B4%EA%B8%B0)
 ## 2기 활동
+* [Flutter Framework Contribution 작업 순서](https://github.com/flutter-moum/flutter-moum/wiki/Flutter-Framework-Contribution-%EC%9E%91%EC%97%85-%EC%88%9C%EC%84%9C)
