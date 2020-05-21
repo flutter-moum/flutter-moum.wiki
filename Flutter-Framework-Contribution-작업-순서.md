@@ -1,9 +1,9 @@
 ## Prerequisites
 
-1. Flutter 이해하기
-2. Flutter Contribution 환경 이해하기
-3. Git과 GitHub 이해하기
-4. 개발 환경 세팅하기
+1. [Flutter 이해하기](https://github.com/flutter-moum/flutter-moum/wiki/Flutter-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0)
+2. [Flutter Contribution 환경 이해하기](https://github.com/flutter-moum/flutter-moum/wiki/Flutter-Contribution-%ED%99%98%EA%B2%BD-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0)
+3. [Git과 GitHub 이해하기](https://github.com/flutter-moum/flutter-moum/wiki/Git%EA%B3%BC-GitHub-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0)
+4. [개발 환경 세팅하기](https://github.com/flutter-moum/flutter-moum/wiki/%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD-%EC%84%B8%ED%8C%85%ED%95%98%EA%B8%B0)
 
 ## 작업 순서
 
