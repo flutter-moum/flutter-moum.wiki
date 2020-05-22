@@ -13,7 +13,7 @@
 4. ```cd flutter```
 5. ```git remote add upstream https://github.com/flutter/flutter.git```
 6. ```flutter update-packages``` (실패하면 ```git fetch upstream```로 최신 레포를 다시  땡겨오고 다시 시도)
-7. ```git checkout upstream/master -b <name_of_your_branch>```로 로컬에 새 브랜치 생성
+7. ```git push origin```, ```git checkout origin/master -b <name_of_your_branch>```로 로컬에 새 브랜치 생성
 8. 커밋하기 전에 현재 로컬 프로젝트에서의 자신의 user.name과 user.email이 맞는지 확인
   (1) ```git config user.name```
   (2) ```git config user.email```
