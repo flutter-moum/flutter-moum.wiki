@@ -19,7 +19,7 @@ Flutter를 처음 배우실 때 가장 좋은 자료는 **Flutter 공식 문서*
 
 Flutter는 최대한 높은 퍼포먼스를 내기 위해 여러 optimization을 적용하는데, 그래서 내부 동작의 이해는 아주 어려울 뿐만 아니라 사실 일반적으로 그다지 필요로 하지도 않습니다 (저도 잘 모르는데..). 하지만 저희의 경우, Flutter 이슈를 해결하기 위해 내부 코드를 읽어야할 일이 많을 것이고, 그러다보면 내부 동작에 핵심 역할을 하는 많은 키워드들을 접하게 됩니다. 높은 이해는 아니더라도, 키워드들에 대해 한번씩 들어보고 대충 무슨 일을 하는 친구인지 알아두는 것 만으로도 내부 코드를 읽는데 큰 도움이 됩니다.
 
-키워드: Widget, Element, RenderObject
+키워드: **Widget**, **Element**, **RenderObject**
 
 ### Widget
 
@@ -43,7 +43,11 @@ Flutter 예제들을 만들어 보셨다면 StatelessWidget 또는 StatefulWidge
 
 ### RenderObject와 Render Tree
 
+TBD
+
 ### Element와 Element Tree
+
+TBD
 
 ### 다시 Widget
 
